@@ -28,8 +28,6 @@ mod keep_awake;
 mod keep_awake_platform;
 #[cfg(test)]
 mod keep_awake_tests;
-#[cfg(any(target_os = "linux", test))]
-mod linux_clipboard_paste;
 mod native_browser;
 mod native_browser_bridge;
 mod native_browser_platform;
@@ -48,6 +46,9 @@ mod window_chrome;
 mod window_chrome_linux;
 #[cfg(target_os = "macos")]
 mod window_chrome_macos;
+
+#[cfg(any(target_os = "linux", test))]
+mod linux_clipboard_paste;
 
 use cli::{CliError, OpenClawCli};
 use gateway::{GatewayAction, GatewaySnapshot, ReadyGateway};
